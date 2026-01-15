@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sami's Biolink</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* --- RESET --- */
+* {margin:0; padding:0; box-sizing:border-box;}
+body, html {height:100%; font-family: 'Roboto', sans-serif; color: #fff; overflow-x:hidden;}
+
+/* --- VIDEO BACKGROUND --- */
+#bgVideo {
+  position: fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* --- DARK OVERLAY --- */
+.overlay {
+  position: fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6); /* darkens the bright video */
+  z-index: -1;
+}
+
+/* --- PARTICLES --- */
+.particles {position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:-1;}
+.particle {position:absolute; width:4px; height:4px; background: rgba(255,255,255,0.1); border-radius:50%; animation: float 10s linear infinite;}
+@keyframes float {
+  0% {transform: translateY(0px) translateX(0px);}
+  50% {transform: translateY(-200px) translateX(100px);}
+  100% {transform: translateY(0px) translateX(0px);}
+}
+
+/* --- CONTAINER --- */
+.container {
+  display:flex; flex-direction: column; justify-content:center; align-items:center;
+  height:100vh; text-align:center; padding: 0 20px;
+}
+
+/* --- NAME TITLE --- */
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 4rem;
+  color: #fff;
+  text-shadow: 0 0 10px #fff, 0 0 20px #aaa, 0 0 40px #fff;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  0% {text-shadow: 0 0 5px #fff, 0 0 10px #aaa;}
+  100% {text-shadow: 0 0 20px #fff, 0 0 40px #aaa;}
+}
+
+/* --- LINKS --- */
+.links {margin-top:40px; display:flex; flex-direction: column; gap:20px;}
+a {
+  display:inline-block; padding:15px 40px; border:2px solid #aaa; border-radius:50px;
+  text-decoration:none; color:#fff; font-weight:500; font-size:1.2rem; position:relative; overflow:hidden;
+  transition:0.5s;
+}
+a::before {
+  content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
+  background: linear-gradient(120deg, #fff, #aaa, #fff); transition:0.5s; z-index:-1;
+}
+a:hover::before {left:0;}
+a:hover {color:#000; border-color:#fff; font-weight:700; transform: scale(1.1);}
+
+/* --- SOUND BUTTON --- */
+#soundToggle {
+  position: fixed; bottom:20px; right:20px;
+  padding: 10px 15px; background: rgba(0,0,0,0.5);
+  border: 1px solid #888; border-radius:5px; color:#fff; cursor:pointer; z-index:2;
+}
+#soundToggle:hover {background: rgba(255,255,255,0.2);}
+
+/* --- FOOTER --- */
+footer {position: fixed; bottom:10px; width:100%; text-align:center; font-size:0.8rem; color:#aaa; z-index:1;}
+
+/* --- RESPONSIVE --- */
+@media(max-width:600px){
+  h1{font-size:3rem;}
+  a{padding:12px 30px; font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- VIDEO -->
+<video autoplay loop muted playsinline id="bgVideo">
+  <source src="background.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<div class="overlay"></div>
+<div class="particles"></div>
+
+<div class="container">
+  <h1>Sami</h1>
+  <div class="links">
+    <a href="https://github.com/sami" target="_blank">GitHub</a>
+    <a href="https://twitter.com/sami" target="_blank">Twitter</a>
+    <a href="https://linkedin.com/in/sami" target="_blank">LinkedIn</a>
+    <a href="https://instagram.com/sami" target="_blank">Instagram</a>
+    <a href="mailto:sami@example.com">Email Me</a>
+  </div>
+</div>
+
+<button id="soundToggle">🔊 Play Sound</button>
+<footer>Made with ⚡ by Sami</footer>
+
+<script>
+// --- PARTICLES ---
+const particleCount = 50;
+const containerP = document.querySelector('.particles');
+for(let i=0;i<particleCount;i++){
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  p.style.top = Math.random()*100+"%";
+  p.style.left = Math.random()*100+"%";
+  p.style.width = Math.random()*4+2+"px";
+  p.style.height = p.style.width;
+  p.style.animationDuration = 5 + Math.random()*10+"s";
+  containerP.appendChild(p);
+}
+
+// --- SOUND TOGGLE ---
+const video = document.getElementById('bgVideo');
+const btn = document.getElementById('soundToggle');
+btn.addEventListener('click', () => {
+  if(video.muted){
+    video.muted = false;
+    btn.textContent = '🔇 Mute Sound';
+  } else {
+    video.muted = true;
+    btn.textContent = '🔊 Play Sound';
+  }
+});
+</script>
+
+</body>
+</html>
